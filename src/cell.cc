@@ -135,14 +135,14 @@ void voronoicell_base::add_memory(vc_class &vc,int i) {
 		mep[i]=new int[init_n_vertices*s];
 		mem[i]=init_n_vertices;
 #if VOROPP_VERBOSE >=2
-		fprintf(stderr,"Order %d vertex memory created\n",i);
+		// Suppress noisy per-order vertex-memory growth logs in the packaged simulator.
 #endif
 	} else {
 		int j=0,k,*l;
 		mem[i]<<=1;
 		if(mem[i]>max_n_vertices) voro_fatal_error("Point memory allocation exceeded absolute maximum",VOROPP_MEMORY_ERROR);
 #if VOROPP_VERBOSE >=2
-		fprintf(stderr,"Order %d vertex memory scaled up to %d\n",i,mem[i]);
+		// Suppress noisy per-order vertex-memory growth logs in the packaged simulator.
 #endif
 		l=new int[s*mem[i]];
 		int m=0;
